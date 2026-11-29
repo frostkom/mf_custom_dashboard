@@ -254,12 +254,12 @@ class mf_custom_dashboard
 			update_option('dashboard_registered_widget', $arr_widgets, false);
 		}
 
-		$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s ORDER BY menu_order ASC", $this->post_type, 'publish'));
+		$result = $wpdb->get_results($wpdb->prepare("SELECT ID, post_title FROM ".$wpdb->posts." WHERE post_type = %s AND post_status = %s AND post_password = '' ORDER BY menu_order ASC", $this->post_type, 'publish'));
 
 		foreach($result as $r)
 		{
 			$post_id = $r->ID;
-			$post_title = $r->post_title;
+			$post_title = esc_attr($r->post_title);
 
 			$post_permission = get_post_meta($post_id, $this->meta_prefix.'permission', true);
 

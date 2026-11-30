@@ -2,8 +2,8 @@
 
 class mf_custom_dashboard
 {
-	var $post_type = __CLASS__;
-	var $meta_prefix = 'mf_cd_';
+	public $post_type = __CLASS__;
+	public $meta_prefix = 'mf_cd_';
 
 	function __construct(){}
 
